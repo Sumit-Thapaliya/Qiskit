@@ -13,14 +13,13 @@ A practical learning repository documenting my journey into Quantum Computing us
 
 ## 📚 Topics Covered
 
-| Notebook | Topics | Level |
+| Notebook | Topics | 
 | :--- | :--- | :--- |
-| [basics.ipynb](./basics.ipynb) | Quantum circuits, `X`, `H`, and rotation (`rx`, `ry`, `rz`) gates, `StatevectorSampler` | Beginner |
-| [shots.ipynb](./shots.ipynb) | Effect of `100`, `1024`, and `10000` shots on measurement probabilities (`AerSimulator`) | Beginner |
-| [entanglement.ipynb](./entanglement.ipynb) | 2-qubit Bell state and 3-qubit GHZ entanglement (`StatevectorSampler` & `AerSimulator`) | Beginner–Intermediate |
-| [parameters.ipynb](./parameters.ipynb) | Symbolic `ParameterVector`, `assign_parameters`, and circuit sampling | Beginner–Intermediate |
-| [optimization.ipynb](./optimization.ipynb) | Comparing `transpile` optimization levels `0`–`3`, gate cancellation, simulation & charts | Intermediate |
-
+| [basics.ipynb](./basics.ipynb) | Quantum circuits, `X`, `H`, and rotation (`rx`, `ry`, `rz`) gates, `StatevectorSampler` | 
+| [shots.ipynb](./shots.ipynb) | Effect of `100`, `1024`, and `10000` shots on measurement probabilities (`AerSimulator`) |
+| [entanglement.ipynb](./entanglement.ipynb) | 2-qubit Bell state and 3-qubit GHZ entanglement (`StatevectorSampler` & `AerSimulator`) | 
+| [parameters.ipynb](./parameters.ipynb) | Symbolic `ParameterVector`, `assign_parameters`, and circuit sampling | 
+| [optimization.ipynb](./optimization.ipynb) | Comparing `transpile` optimization levels `0`–`3`, gate cancellation, simulation & charts | 
 ## 🛠️ Technologies
 
 - **Python**
