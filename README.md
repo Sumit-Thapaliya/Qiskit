@@ -19,6 +19,8 @@ A practical learning repository documenting my journey into Quantum Computing us
 | [shots.ipynb](./shots.ipynb) | Effect of `100`, `1024`, and `10000` shots on measurement probabilities (`AerSimulator`) |
 | [entanglement.ipynb](./entanglement.ipynb) | 2-qubit Bell state and 3-qubit GHZ entanglement (`StatevectorSampler` & `AerSimulator`) |
 | [parameters.ipynb](./parameters.ipynb) | Symbolic `ParameterVector`, `assign_parameters`, and circuit sampling |
+| [compose.ipynb](./compose.ipynb) | Combining quantum circuits with `compose()`, `inplace=True`, transpiling & simulating |
+| [batch_circuits.ipynb](./batch_circuits.ipynb) | Running multiple independent circuits together in one `AerSimulator` job |
 | [optimization.ipynb](./optimization.ipynb) | Comparing `transpile` optimization levels `0`–`3`, gate cancellation, simulation & charts |
 
 ## 🛠️ Technologies
