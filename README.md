@@ -117,7 +117,11 @@ The data preparation and performance analysis parts were developed using Python 
 
 The research paper listed below was used as a related reference for understanding how quantum machine learning can be applied to weather classification. The implementation in this project is my own and does not reproduce the paper's exact model.
 
-## 6. Tools and Libraries
+## 6. AI Assistance
+
+AI tools were used during the development process to help understand Qiskit concepts, explore code examples, troubleshoot errors, improve code readability, and understand the experimental results. The code was reviewed and tested during the project development.
+
+## 7. Tools and Libraries
 
 | Tool / Library   | Purpose                                    |
 | ---------------- | ------------------------------------------ |
@@ -130,7 +134,8 @@ The research paper listed below was used as a related reference for understandin
 | Matplotlib       | Creating graphs                            |
 | Jupyter Notebook | Writing and running the experiments        |
 
-## 7. References
+
+## 8. References
 
 ### Research Paper
 
@@ -150,7 +155,7 @@ This paper explores quantum machine learning classifiers for weather data using 
 - [Matplotlib Documentation](https://matplotlib.org/stable/)
 - [psutil Documentation](https://psutil.readthedocs.io/)
 
-## 8. Limitations
+## 9. Limitations
 
 - The experiments use a small balanced sample of 200 weather records.
 - The model is a basic quantum circuit experiment and is not yet suitable for real-world weather forecasting.
@@ -159,7 +164,7 @@ This paper explores quantum machine learning classifiers for weather data using 
 - The performance notebook uses a separate benchmark circuit from the trained prediction model.
 - The current prediction circuit measures only the first qubit. With its present CNOT direction, the other input qubits do not directly influence that measured qubit.
 
-## 9. Future Work
+## 10. Future Work
 
 - Test the model with a larger weather dataset.
 - Explore different quantum circuit designs.
