@@ -1,127 +1,172 @@
-# Qiskit – Learning Quantum Computing
+# Rainfall Prediction Using Quantum Machine Learning
 
-A practical learning repository documenting my journey into Quantum Computing using Python and Qiskit. This repository contains Jupyter Notebooks covering quantum gates, measurement shots, entanglement, parameterized circuits, simulation, and circuit optimization.
+## 1. Project Overview
 
-## 🎯 Objectives
+This project explores the use of quantum computing for rainfall prediction using Python and Qiskit.
 
-- Understand fundamental concepts of quantum computing.
-- Learn to create and manipulate quantum circuits using Qiskit.
-- Explore single-qubit and multi-qubit quantum gates.
-- Simulate quantum circuits and analyze measurement probabilities across different shot counts.
-- Understand circuit optimization and transpilation levels.
-- Build a clean foundation from beginner to intermediate quantum computing workflows.
+The main goal is to build a simple quantum machine learning model that predicts whether it will rain the next day (`RainTomorrow`) based on weather information.
 
-## 📂 Project Structure
+The project uses a Variational Quantum Circuit (VQC)-style model and Qiskit Aer to simulate the quantum circuits on a classical computer.
+
+This project is part of my learning and research into applying quantum computing to scientific applications.
+
+## 2. Dataset
+
+The project uses the **WeatherAUS dataset**, which contains daily weather observations collected from different locations in Australia.
+
+- Dataset: WeatherAUS
+- Target variable: `RainTomorrow`
+- Prediction classes: Yes (1) and No (0)
+- Selected features:
+  - `Humidity3pm`
+  - `Rainfall`
+  - `MaxTemp`
+  - `Pressure3pm`
+
+The dataset is available here:
+
+[WeatherAUS Dataset – Kaggle](https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package)
+
+## 3. Project Structure
 
 ```text
-QuantumProject/
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── Practice_Basics/
-│   ├── Qiskit_Basics/
-│   │   ├── basics.ipynb
-│   │   ├── shots.ipynb
-│   │   ├── entanglement.ipynb
-│   │   └── parameters.ipynb
-│   └── Circuit_Workflows/
-│       ├── compose.ipynb
-│       ├── batch_circuits.ipynb
-│       └── optimization.ipynb
-└── HPC_Scientific_Applications/
-        └── Rainfall_Prediction/
-            ├── data/
-            │   └── weatherAUS.csv
-            ├── 01_data_exploration.ipynb
-            ├── 02_rainfall_prediction.ipynb
-            ├── 03_performance_analysis.ipynb
-            ├── 04_results_visualization.ipynb
-            └── results/
+Rainfall_Prediction/
+│
+├── data/
+│   └── weatherAUS.csv
+│
+├── results/
+│   ├── cleaned_weather.csv
+│   ├── sample_performance.csv
+│   └── depth_performance.csv
+│
+├── 01_data_exploration.ipynb
+├── 02_rainfall_prediction.ipynb
+├── 03_performance_analysis.ipynb
+│
+└── README.md
 ```
 
-## 📚 Topics Covered
+The CSV files inside the results folder are generated when the notebooks are executed.
 
-### 1. Practice Basics (`Practice_Basics/`)
+## 4. Notebooks
 
-#### Qiskit Basics (`Practice_Basics/Qiskit_Basics/`)
+### Notebook 01: Data Exploration
 
-| Notebook | Topics |
-| :--- | :--- |
-| [basics.ipynb](./Practice_Basics/Qiskit_Basics/basics.ipynb) | Quantum circuits, `X`, `H`, and rotation (`rx`, `ry`, `rz`) gates, `StatevectorSampler` |
-| [shots.ipynb](./Practice_Basics/Qiskit_Basics/shots.ipynb) | Effect of `100`, `1024`, and `10000` shots on measurement probabilities (`AerSimulator`) |
-| [entanglement.ipynb](./Practice_Basics/Qiskit_Basics/entanglement.ipynb) | 2-qubit Bell state and 3-qubit GHZ entanglement (`StatevectorSampler` & `AerSimulator`) |
-| [parameters.ipynb](./Practice_Basics/Qiskit_Basics/parameters.ipynb) | Symbolic `ParameterVector`, `assign_parameters`, and circuit sampling |
+`01_data_exploration.ipynb`
 
-#### Circuit Workflows (`Practice_Basics/Circuit_Workflows/`)
+This notebook prepares the weather data for the quantum model.
 
-| Notebook | Topics |
-| :--- | :--- |
-| [compose.ipynb](./Practice_Basics/Circuit_Workflows/compose.ipynb) | Combining quantum circuits with `compose()`, `inplace=True`, transpiling & simulating |
-| [batch_circuits.ipynb](./Practice_Basics/Circuit_Workflows/batch_circuits.ipynb) | Running multiple independent circuits together in one `AerSimulator` job |
-| [optimization.ipynb](./Practice_Basics/Circuit_Workflows/optimization.ipynb) | Comparing `transpile` optimization levels `0`–`3`, gate cancellation, simulation & charts |
+Main steps:
 
-### 2. Performance Analysis & Modelling (`Qiskit-Research/Performance_Analysis/`)
+- Load and explore the WeatherAUS dataset.
+- Select four weather features.
+- Remove rows with missing values.
+- Convert the `RainTomorrow` values into numerical labels.
+- Select a balanced sample of 200 records.
+- Convert the selected features into angles between 0 and π.
+- Save the prepared data as `cleaned_weather.csv`.
 
-> Project Title: **Performance Analysis and Modelling of Quantum Circuits Using Qiskit**
+### Notebook 02: Quantum Rainfall Prediction
 
-| Notebook | Experiment & Focus |
-| :--- | :--- |
-| [01_circuit_scaling.ipynb](./Qiskit-Research/Performance_Analysis/01_circuit_scaling.ipynb) | Qubit (`2–14`) & depth (`1–12` layers) scaling; separated construction, transpilation & simulation timings |
-| [02_shots_analysis.ipynb](./Qiskit-Research/Performance_Analysis/02_shots_analysis.ipynb) | Runtime & sampling error (TVD) across `100`, `1024`, `5000`, `10000` shots |
-| [03_optimization_analysis.ipynb](./Qiskit-Research/Performance_Analysis/03_optimization_analysis.ipynb) | Optimization levels `0–3` comparing gate count, depth, transpile time & simulation time |
-| [04_memory_analysis.ipynb](./Qiskit-Research/Performance_Analysis/04_memory_analysis.ipynb) | Theoretical $2^n \times 16\text{ B}$ statevector vs actual process RSS (`psutil`) |
-| [05_performance_modelling.ipynb](./Qiskit-Research/Performance_Analysis/05_performance_modelling.ipynb) | Pandas analysis, Matplotlib plots, and linear regression fits on `results/experimental_results.csv` |
+`02_rainfall_prediction.ipynb`
 
-### 3. HPC Scientific Applications (`Qiskit-Research/HPC_Scientific_Applications/`)
+This notebook builds and trains the quantum prediction model.
 
-#### Quantum Rainfall Prediction (`Rainfall_Prediction/`)
+Main steps:
 
-| Notebook | Topics |
-| :--- | :--- |
-| [01_data_exploration.ipynb](./Qiskit-Research/HPC_Scientific_Applications/Rainfall_Prediction/01_data_exploration.ipynb) | Explore `data/weatherAUS.csv`, balance `RainTomorrow` classes, scale features to `[0, pi]` |
-| [02_rainfall_prediction.ipynb](./Qiskit-Research/HPC_Scientific_Applications/Rainfall_Prediction/02_rainfall_prediction.ipynb) | 4-qubit Variational Quantum Classifier vs classical linear baseline |
-| [03_performance_analysis.ipynb](./Qiskit-Research/HPC_Scientific_Applications/Rainfall_Prediction/03_performance_analysis.ipynb) | Batch size (`20–120`) and ansatz layer (`reps=1..3`) timing & memory benchmarks |
-| [04_results_visualization.ipynb](./Qiskit-Research/HPC_Scientific_Applications/Rainfall_Prediction/04_results_visualization.ipynb) | Accuracy comparison and batch/depth runtime charts |
+- Load the prepared weather data.
+- Divide the data into training and testing sets.
+- Create a four-qubit quantum circuit.
+- Use RY rotation gates to encode weather features.
+- Add trainable rotation parameters and CNOT gates.
+- Measure the quantum circuit to obtain prediction probabilities.
+- Use the COBYLA optimizer from SciPy to train the circuit.
+- Evaluate the predictions using test accuracy.
 
-> **Methodology & Limitations:** All experiments use fixed random seeds (`42`), repeated runs (`mean ± std`), and separated construction/transpilation/simulation timings on `AerSimulator(method="statevector")`. Small-qubit simulations (`2–10` qubits) include Python/Aer startup overhead, while larger qubit simulations scale exponentially in memory ($2^n \times 16\text{ B}$).
+The model is a manually implemented Variational Quantum Circuit (VQC)-style classifier. It does not use the built-in Qiskit Machine Learning VQC class.
 
-## 🛠️ Technologies
+### Notebook 03: Performance Analysis
 
-- **Python**
-- **Qiskit** & **Qiskit Aer**
-- **NumPy**, **Pandas**, & **SciPy**
-- **Matplotlib** & **psutil**
-- **Jupyter Notebook**
+`03_performance_analysis.ipynb`
 
-## ⚙️ Installation
+This notebook studies how the quantum circuit behaves when the amount of data and circuit depth change.
 
-1. Clone the repository:
+Main steps:
 
-```bash
-git clone https://github.com/Sumit-Thapaliya/Qiskit.git
-cd Qiskit
-```
+- Load the prepared weather data.
+- Create quantum circuits for performance testing.
+- Test different sample sizes: 20, 40, 80 and 120.
+- Test different circuit repetitions: 1, 2 and 3.
+- Measure execution time.
+- Measure changes in Python process memory usage.
+- Record circuit depth.
+- Save the results as CSV files and create graphs.
 
-2. Install the required packages:
+This notebook uses a separate benchmark circuit for performance testing rather than measuring the trained prediction model directly.
 
-```bash
-pip install -r requirements.txt
-```
+## 5. How the Code Was Developed
 
-3. Start Jupyter Notebook:
+The code was developed by combining concepts from the official Qiskit documentation, Python library documentation, and research on quantum machine learning for weather applications.
 
-```bash
-jupyter notebook
-```
+I used the Qiskit documentation to understand how to create quantum circuits, apply rotation and CNOT gates, use parameters, transpile circuits, and run simulations.
 
-Open any `.ipynb` file and run its cells.
+The rainfall prediction model was then implemented by putting these concepts together in a simple four-qubit circuit.
 
-## 📈 Learning Progress
+The data preparation and performance analysis parts were developed using Python libraries such as Pandas, NumPy, Matplotlib and psutil.
 
-This repository is an ongoing learning project. New notebooks, experiments, and concepts will be added as I progress from beginner to more advanced quantum computing topics.
+The research paper listed below was used as a related reference for understanding how quantum machine learning can be applied to weather classification. The implementation in this project is my own and does not reproduce the paper's exact model.
 
-## 👨‍💻 Author
+## 6. Tools and Libraries
 
-**Sumit Thapaliya**  
-GitHub: [Sumit-Thapaliya](https://github.com/Sumit-Thapaliya)  
-*Learning quantum computing one circuit at a time.*
+| Tool / Library   | Purpose                                    |
+| ---------------- | ------------------------------------------ |
+| Python           | Main programming language                  |
+| Qiskit           | Creating and working with quantum circuits |
+| Qiskit Aer       | Simulating quantum circuits                |
+| NumPy            | Numerical calculations                     |
+| Pandas           | Loading and preparing weather data         |
+| SciPy            | Training circuit parameters using COBYLA   |
+| Matplotlib       | Creating graphs                            |
+| Jupyter Notebook | Writing and running the experiments        |
+
+## 7. References
+
+### Research Paper
+
+Khemapatapan, C., & Thepsena, T. (2023). *Forecasting the Weather behind Pa Sak Jolasid Dam using Quantum Machine Learning*. Advances in Science, Technology and Engineering Systems Journal, 8(3), 54–62.
+
+[https://www.astesj.com/v08/i03/p07/](https://www.astesj.com/v08/i03/p07/)
+
+This paper explores quantum machine learning classifiers for weather data using Qiskit. It is related to this project because it studies weather classification using quantum models, including a Variational Quantum Classifier.
+
+### Official Documentation
+
+- [Qiskit Documentation](https://qiskit.qotlabs.org/docs)
+- [Qiskit Aer Documentation](https://qiskit.github.io/qiskit-aer/)
+- [NumPy Documentation](https://numpy.org/doc/)
+- [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [SciPy Optimization Documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html)
+- [Matplotlib Documentation](https://matplotlib.org/stable/)
+- [psutil Documentation](https://psutil.readthedocs.io/)
+
+## 8. Limitations
+
+- The experiments use a small balanced sample of 200 weather records.
+- The model is a basic quantum circuit experiment and is not yet suitable for real-world weather forecasting.
+- The performance results are based on quantum simulation using a classical computer, not a real quantum computer.
+- Execution time and memory measurements can vary between runs and computers.
+- The performance notebook uses a separate benchmark circuit from the trained prediction model.
+- The current prediction circuit measures only the first qubit. With its present CNOT direction, the other input qubits do not directly influence that measured qubit.
+
+## 9. Future Work
+
+- Test the model with a larger weather dataset.
+- Explore different quantum circuit designs.
+- Study how circuit depth and the number of qubits affect performance.
+- Compare quantum model results with classical machine learning models.
+- Improve the model and evaluate its results more carefully.
+
+---
+
+**Author:** Sumit Thapaliya
