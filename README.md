@@ -28,16 +28,7 @@ QuantumProject/
 │       ├── compose.ipynb
 │       ├── batch_circuits.ipynb
 │       └── optimization.ipynb
-└── Qiskit-Research/
-    ├── Performance_Analysis/
-    │   ├── 01_circuit_scaling.ipynb
-    │   ├── 02_shots_analysis.ipynb
-    │   ├── 03_optimization_analysis.ipynb
-    │   ├── 04_memory_analysis.ipynb
-    │   ├── 05_performance_modelling.ipynb
-    │   └── results/
-    │       └── experimental_results.csv
-    └── HPC_Scientific_Applications/
+└── HPC_Scientific_Applications/
         └── Rainfall_Prediction/
             ├── data/
             │   └── weatherAUS.csv
